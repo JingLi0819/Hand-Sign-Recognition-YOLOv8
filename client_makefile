@@ -1,0 +1,39 @@
+# Professional Hand Sign Recognition System
+# Makefile for client delivery
+
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -std=c99
+LDFLAGS = -lm
+
+# Targets
+all: professional_demo simple_api
+
+professional_demo: professional_demo.c
+	$(CC) $(CFLAGS) professional_demo.c -o professional_demo $(LDFLAGS)
+	@echo "Professional demo compiled successfully!"
+
+simple_api: simple_api.c
+	$(CC) $(CFLAGS) simple_api.c -o simple_api
+	@echo "Simple API demo compiled successfully!"
+
+# Test targets
+test: professional_demo simple_api
+	@echo "Running professional demo..."
+	@echo "3" | ./professional_demo
+	@echo ""
+	@echo "Running simple API demo..."
+	./simple_api
+
+# Clean
+clean:
+	rm -f professional_demo simple_api
+
+# Install
+install: all
+	mkdir -p bin
+	cp professional_demo bin/
+	cp simple_api bin/
+	@echo "Installation completed in bin/ directory"
+
+.PHONY: all test clean install
+
